@@ -3,6 +3,7 @@ import java.io.FileInputStream
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.navigation.safeargs)
+    alias(libs.plugins.ksp)
 }
 // Load TMDB_API_KEY from local.properties so the key is never committed to Git
 val localProps = Properties()
@@ -80,4 +81,10 @@ dependencies {
     // Navigation (used later for the detail screen)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+
+    // Sprint 9 — Room (local DB for My List). KSP processes @Entity / @Dao
+    // / @Database at compile time and generates the SQLite plumbing.
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 }

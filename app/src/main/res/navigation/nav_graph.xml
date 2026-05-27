@@ -19,6 +19,19 @@
         <action
             android:id="@+id/action_overviewFragment_to_searchFragment"
             app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_overviewFragment_to_myListFragment"
+            app:destination="@id/myListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myListFragment"
+        android:name="com.example.android.mininetflix.mylist.MyListFragment"
+        android:label="My List"
+        tools:layout="@layout/fragment_mylist">
+        <action
+            android:id="@+id/action_myListFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
     </fragment>
 
     <fragment

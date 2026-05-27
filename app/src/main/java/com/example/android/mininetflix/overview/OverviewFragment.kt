@@ -58,6 +58,13 @@ class OverviewFragment : Fragment() {
             )
         }
 
+        // Sprint 9 — heart icon on the hero opens My List.
+        binding.mylistButton.setOnClickListener {
+            findNavController().navigate(
+                OverviewFragmentDirections.actionOverviewFragmentToMyListFragment()
+            )
+        }
+
         // Status overlay — hide the scrollable content while loading/error so
         // the half-rendered hero doesn't flash through.
         viewModel.status.observe(viewLifecycleOwner) { status ->
