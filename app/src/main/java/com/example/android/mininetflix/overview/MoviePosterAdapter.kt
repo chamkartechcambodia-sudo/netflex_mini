@@ -22,22 +22,16 @@ class MoviePosterAdapter :
         fun bind(movie: Movie) {
             binding.moviePoster.contentDescription = movie.title
 
-            // TODO 1 — build the image URL and load it with Glide.
-            //   👉 Do this FIRST. Reference: student-guides/Phase3-Poster-Grid.html — Step 2.
-            //
-            //   1. Read `movie.posterPath` (note: it can be null — handle that).
-            //
-            //   2. If non-null, build the full TMDB image URL by gluing
-            //      the base + size onto the poster_path:
-            //        val fullUrl = "https://image.tmdb.org/t/p/w342$posterPath"
-            //
-            //   3. Use Glide to download + show the image:
-            //        Glide.with(binding.moviePoster.context)
-            //            .load(fullUrl)
-            //            .into(binding.moviePoster)
-            //
-            //   4. If posterPath is null, clear the ImageView:
-            //        binding.moviePoster.setImageDrawable(null)
+            val posterPath = movie.posterPath
+            if (posterPath != null) {
+                // Glue base + size onto poster_path to get the full TMDB image URL.
+                val fullUrl = "https://image.tmdb.org/t/p/w342$posterPath"
+                Glide.with(binding.moviePoster.context)
+                    .load(fullUrl)
+                    .into(binding.moviePoster)
+            } else {
+                binding.moviePoster.setImageDrawable(null)
+            }
         }
     }
 
