@@ -1,4 +1,4 @@
-package com.example.andoid.mininetflix.network
+package com.example.android.mininetflix.network
 
 import com.squareup.moshi.Json
 import java.io.Serializable

@@ -1,4 +1,4 @@
-package com.example.andoid.mininetflix
+package com.example.android.mininetflix
 
 import org.junit.Test
 

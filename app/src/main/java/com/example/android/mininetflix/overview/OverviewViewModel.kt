@@ -1,13 +1,13 @@
-package com.example.andoid.mininetflix.overview
+package com.example.android.mininetflix.overview
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
-import com.example.andoid.mininetflix.BuildConfig
-import com.example.andoid.mininetflix.network.Movie
-import com.example.andoid.mininetflix.network.TmdbApi
+import com.example.android.mininetflix.BuildConfig
+import com.example.android.mininetflix.network.Movie
+import com.example.android.mininetflix.network.TmdbApi
 import kotlinx.coroutines.launch
 import kotlin.collections.take
 

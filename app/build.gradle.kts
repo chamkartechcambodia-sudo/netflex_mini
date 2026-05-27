@@ -10,7 +10,7 @@ if (localFile.exists()) {
     localProps.load(FileInputStream(localFile))
 }
 android {
-    namespace = "com.example.andoid.mininetflix"
+    namespace = "com.example.android.mininetflix"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -18,7 +18,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.andoid.mininetflix_test"
+        applicationId = "com.example.android.mininetflix_test"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

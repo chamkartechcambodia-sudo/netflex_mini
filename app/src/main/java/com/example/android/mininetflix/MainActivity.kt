@@ -1,4 +1,4 @@
-package com.example.andoid.mininetflix
+package com.example.android.mininetflix
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -6,8 +6,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
-import com.example.andoid.mininetflix.databinding.ActivityMainBinding
-import com.example.andoid.mininetflix.overview.OverviewViewModel
+import com.example.android.mininetflix.databinding.ActivityMainBinding
+import com.example.android.mininetflix.overview.OverviewViewModel
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
