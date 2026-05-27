@@ -1,11 +1,13 @@
 package com.example.android.mininetflix
 
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.android.mininetflix.databinding.ActivityMainBinding
 import com.example.android.mininetflix.overview.MoviePosterAdapter
 import com.example.android.mininetflix.overview.OverviewViewModel
+import com.example.android.mininetflix.overview.TmdbApiStatus
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -18,7 +20,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Inflate with View Binding, then show its root view
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -35,24 +36,12 @@ class MainActivity : AppCompatActivity() {
             binding.statusText.text = message
         }
 
-        // TODO 1 — drive the spinner + error icon visibility from status.
-        //   👉 Reference: student-guides/Phase4-Loading-Error-UI.html — Step 3.
-        //
-        //   Observe viewModel.status and toggle visibility:
-        //     - LOADING → show binding.loadingSpinner, hide binding.errorImage
-        //     - ERROR   → hide binding.loadingSpinner, show binding.errorImage
-        //     - DONE    → hide BOTH (the grid will fill the screen)
-        //
-        //   Example shape:
-        //     viewModel.status.observe(this) { status ->
-        //         binding.loadingSpinner.visibility =
-        //             if (status == TmdbApiStatus.LOADING) View.VISIBLE else View.GONE
-        //         binding.errorImage.visibility =
-        //             if (status == TmdbApiStatus.ERROR) View.VISIBLE else View.GONE
-        //     }
-        //
-        //   When you type View and TmdbApiStatus, press Alt+Enter to auto-import:
-        //     - android.view.View
-        //     - com.example.android.mininetflix.overview.TmdbApiStatus
+        // Spinner while loading, error icon on failure, both hidden when done
+        viewModel.status.observe(this) { status ->
+            binding.loadingSpinner.visibility =
+                if (status == TmdbApiStatus.LOADING) View.VISIBLE else View.GONE
+            binding.errorImage.visibility =
+                if (status == TmdbApiStatus.ERROR) View.VISIBLE else View.GONE
+        }
     }
 }

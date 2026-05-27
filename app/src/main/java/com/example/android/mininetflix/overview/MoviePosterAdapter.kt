@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.android.mininetflix.R
 import com.example.android.mininetflix.databinding.GridViewItemBinding
 import com.example.android.mininetflix.network.Movie
 
@@ -28,14 +29,7 @@ class MoviePosterAdapter :
                 val fullUrl = "https://image.tmdb.org/t/p/w342$posterPath"
                 Glide.with(binding.moviePoster.context)
                     .load(fullUrl)
-                    // TODO 2 (optional) — show the error drawable if this poster fails to load.
-                    //   👉 Reference: student-guides/Phase4-Loading-Error-UI.html — Step 4.
-                    //
-                    //   Add ONE line to this Glide chain, right above .into(...):
-                    //     .error(R.drawable.ic_connection_error)
-                    //
-                    //   When you type R, press Alt+Enter and pick
-                    //   com.example.android.mininetflix.R.
+                    .error(R.drawable.ic_connection_error)
                     .into(binding.moviePoster)
             } else {
                 binding.moviePoster.setImageDrawable(null)
