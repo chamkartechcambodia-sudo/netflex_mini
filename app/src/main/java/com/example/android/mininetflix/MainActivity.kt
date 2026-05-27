@@ -34,5 +34,25 @@ class MainActivity : AppCompatActivity() {
         viewModel.statusMessage.observe(this) { message ->
             binding.statusText.text = message
         }
+
+        // TODO 1 — drive the spinner + error icon visibility from status.
+        //   👉 Reference: student-guides/Phase4-Loading-Error-UI.html — Step 3.
+        //
+        //   Observe viewModel.status and toggle visibility:
+        //     - LOADING → show binding.loadingSpinner, hide binding.errorImage
+        //     - ERROR   → hide binding.loadingSpinner, show binding.errorImage
+        //     - DONE    → hide BOTH (the grid will fill the screen)
+        //
+        //   Example shape:
+        //     viewModel.status.observe(this) { status ->
+        //         binding.loadingSpinner.visibility =
+        //             if (status == TmdbApiStatus.LOADING) View.VISIBLE else View.GONE
+        //         binding.errorImage.visibility =
+        //             if (status == TmdbApiStatus.ERROR) View.VISIBLE else View.GONE
+        //     }
+        //
+        //   When you type View and TmdbApiStatus, press Alt+Enter to auto-import:
+        //     - android.view.View
+        //     - com.example.android.mininetflix.overview.TmdbApiStatus
     }
 }
