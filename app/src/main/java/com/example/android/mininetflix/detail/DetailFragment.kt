@@ -91,6 +91,26 @@ class DetailFragment : Fragment() {
             binding.myListIcon.setImageResource(iconRes)
         }
         binding.myListButton.setOnClickListener {
+            // TODO 2 — bounce the heart icon (scale up then back) BEFORE the toggle.
+            //   👉 Reference: student-guides/Sprint10-Animations.html — Step 4.
+            //
+            //   Use ViewPropertyAnimator (view.animate()) to scale the
+            //   ImageView up 1.3× over 100ms, then in withEndAction scale
+            //   back to 1× over another 100ms. Total 200ms of feedback
+            //   that runs IN PARALLEL with the DB toggle below — so the
+            //   user sees the tap register instantly.
+            //
+            //   Example shape:
+            //     binding.myListIcon.animate()
+            //         .scaleX(1.3f).scaleY(1.3f)
+            //         .setDuration(100)
+            //         .withEndAction {
+            //             binding.myListIcon.animate()
+            //                 .scaleX(1f).scaleY(1f)
+            //                 .setDuration(100)
+            //                 .start()
+            //         }.start()
+
             viewModel.toggleFavorite(dao, movie)
         }
 

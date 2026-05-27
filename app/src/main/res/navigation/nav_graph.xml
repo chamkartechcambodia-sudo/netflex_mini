@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sprint 5 — Navigation graph.
-     Sprint 8 added: searchFragment destination + overview→search and
-     search→detail actions. -->
+     Sprint 8 added: searchFragment + 2 actions.
+     Sprint 9 added: myListFragment + 2 actions.
+
+     ⚠ TODO 1 (Sprint 10) — wire the 4 nav transitions on EVERY action below.
+        👉 Reference: student-guides/Sprint10-Animations.html — Step 2.
+
+        Forward navigation:        push-from-right
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+        Back (pop) navigation:     reverse
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+
+        Add these 4 attributes to ALL FIVE <action> tags:
+          1. action_overviewFragment_to_detailFragment
+          2. action_overviewFragment_to_searchFragment
+          3. action_overviewFragment_to_myListFragment
+          4. action_myListFragment_to_detailFragment
+          5. action_searchFragment_to_detailFragment
+
+        NB: namespace is app: NOT android: — Navigation Component uses its
+        own custom attributes.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

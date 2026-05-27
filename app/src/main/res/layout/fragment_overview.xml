@@ -102,6 +102,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="8dp"
                 android:clipToPadding="false"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 tools:listitem="@layout/grid_view_item" />
 
             <!-- ROW 2 — Top Rated -->
@@ -122,6 +123,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="8dp"
                 android:clipToPadding="false"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 tools:listitem="@layout/grid_view_item" />
 
             <!-- ROW 3 — Now Playing -->
@@ -142,6 +144,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="8dp"
                 android:clipToPadding="false"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 tools:listitem="@layout/grid_view_item" />
 
             <!-- ROW 4 — Upcoming -->
@@ -163,6 +166,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="8dp"
                 android:clipToPadding="false"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 tools:listitem="@layout/grid_view_item" />
 
         </LinearLayout>
