@@ -22,7 +22,8 @@ class MoviePosterAdapter :
         fun bind(movie: Movie) {
             binding.moviePoster.contentDescription = movie.title
 
-            // TODO (Sprint 3, Step 2) — build the image URL and load it with Glide.
+            // TODO 1 — build the image URL and load it with Glide.
+            //   👉 Do this FIRST. Reference: student-guides/Phase3-Poster-Grid.html — Step 2.
             //
             //   1. Read `movie.posterPath` (note: it can be null — handle that).
             //
@@ -37,8 +38,6 @@ class MoviePosterAdapter :
             //
             //   4. If posterPath is null, clear the ImageView:
             //        binding.moviePoster.setImageDrawable(null)
-            //
-            //   📖 Reference: student-guides/Phase3-Poster-Grid.html — Step 2.
         }
     }
 

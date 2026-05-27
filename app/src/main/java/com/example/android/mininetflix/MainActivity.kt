@@ -5,8 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.android.mininetflix.databinding.ActivityMainBinding
 import com.example.android.mininetflix.overview.OverviewViewModel
-// TODO (Sprint 3, Step 4) — add this import once you create the adapter:
-//   import com.example.android.mininetflix.overview.MoviePosterAdapter
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -15,8 +13,13 @@ class MainActivity : AppCompatActivity() {
         ViewModelProvider(this)[OverviewViewModel::class.java]
     }
 
-    // TODO (Sprint 3, Step 4) — declare the adapter at class scope:
-    //   private val posterAdapter = MoviePosterAdapter()
+    // TODO 2 — declare the adapter at class scope:
+    //   👉 Do this AFTER TODO 1. Reference: student-guides/Phase3-Poster-Grid.html — Step 4.
+    //
+    //     private val posterAdapter = MoviePosterAdapter()
+    //
+    //   When you type MoviePosterAdapter, press Alt+Enter to auto-import it
+    //   (the import line will be added at the top of this file).
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +27,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // TODO (Sprint 3, Step 4) — wire the grid and observe the movie list.
+        // TODO 3 — wire the grid and observe the movie list.
+        //   👉 Do this LAST. Reference: student-guides/Phase3-Poster-Grid.html — Step 4.
         //
         //   1. Hand `posterAdapter` to the RecyclerView:
         //        binding.photosGrid.adapter = posterAdapter
@@ -34,8 +38,6 @@ class MainActivity : AppCompatActivity() {
         //        viewModel.movies.observe(this) { movies ->
         //            posterAdapter.submitList(movies)
         //        }
-        //
-        //   📖 Reference: student-guides/Phase3-Poster-Grid.html — Step 4.
 
         // Loading / error message (from Sprint 2 — keep this)
         viewModel.statusMessage.observe(this) { message ->
