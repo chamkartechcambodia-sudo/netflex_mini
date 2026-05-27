@@ -1,115 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sprint 5 — Detail screen. Scrollable column with a FrameLayout hero
-     (backdrop + scrim + overlaid title), a meta row (rating · year),
-     and the full overview. -->
+<!-- Sprint 6 — Netflix-style Detail.
+     Hero with a centered ▶ play overlay (no title overlay, no scrim);
+     title sits BELOW the hero; meta row (year · ★ rating); a big red
+     "Play Trailer" button (hidden until the trailer key arrives); the
+     synopsis; an action row (My List + Share); then a MORE INFO divider. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#FFFFFF">
+    android:background="@color/netflix_black">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Hero: backdrop image, dark gradient scrim, title overlaid on top -->
+        <!-- Hero: backdrop + centered play overlay (tappable). -->
         <FrameLayout
+            android:id="@+id/hero_container"
             android:layout_width="match_parent"
-            android:layout_height="240dp">
+            android:layout_height="220dp"
+            android:foreground="?attr/selectableItemBackground">
 
             <ImageView
                 android:id="@+id/detail_image"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                android:background="#111111"
+                android:background="@color/netflix_surface"
                 android:contentDescription="Movie backdrop"
                 tools:src="@tools:sample/backgrounds/scenic" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/scrim_bottom" />
-
-            <TextView
-                android:id="@+id/detail_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:padding="16dp"
-                android:maxLines="2"
-                android:ellipsize="end"
-                android:textColor="#FFFFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:text="The Mummy" />
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_circle"
+                android:contentDescription="Play trailer" />
         </FrameLayout>
 
-        <!-- Content below the hero -->
+        <!-- Title below the hero -->
+        <TextView
+            android:id="@+id/detail_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:textColor="@color/netflix_text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            tools:text="The Mummy" />
+
+        <!-- Meta row: year · ★ rating -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp">
+
+            <TextView
+                android:id="@+id/detail_release"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/netflix_text_secondary"
+                android:textSize="14sp"
+                tools:text="2026" />
+
+            <TextView
+                android:id="@+id/detail_dot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:text="•"
+                android:textColor="@color/netflix_text_muted"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/detail_rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/netflix_red"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="★ 8.0" />
+        </LinearLayout>
+
+        <!-- Big red Play Trailer button — hidden until the trailer key arrives. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/play_trailer_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:text="▶ Play Trailer"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/netflix_red"
+            android:textColor="@color/netflix_text_primary"
+            android:visibility="gone"
+            app:cornerRadius="4dp"
+            tools:visibility="visible" />
+
+        <!-- Synopsis -->
+        <TextView
+            android:id="@+id/detail_overview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:textColor="@color/netflix_text_secondary"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp"
+            tools:text="The young daughter of a journalist disappears into the desert…" />
+
+        <!-- Action row: My List + Share -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="20dp">
 
-            <!-- Meta row: rating  •  year -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:id="@+id/my_list_button"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp">
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/ic_add"
+                    android:contentDescription="Add to My List" />
                 <TextView
-                    android:id="@+id/detail_rating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#E50914"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    tools:text="★ 8.0" />
-
-                <TextView
-                    android:id="@+id/detail_dot"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:text="•"
-                    android:textColor="#9E9E9E"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:id="@+id/detail_release"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#8A000000"
-                    android:textSize="16sp"
-                    tools:text="2026" />
+                    android:layout_marginTop="4dp"
+                    android:text="My List"
+                    android:textColor="@color/netflix_text_secondary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Section label -->
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/share_button"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="OVERVIEW"
-                android:textColor="#8A000000"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
-
-            <TextView
-                android:id="@+id/detail_overview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textColor="#DE000000"
-                android:textSize="16sp"
-                android:lineSpacingExtra="4dp"
-                tools:text="The young daughter of a journalist disappears into the desert…" />
-
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp">
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/ic_share"
+                    android:contentDescription="Share" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Share"
+                    android:textColor="@color/netflix_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
+
+        <!-- Divider + MORE INFO placeholder (cast/recommendations will land here in Sprint 11) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/netflix_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="32dp"
+            android:text="MORE INFO"
+            android:textColor="@color/netflix_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
     </LinearLayout>
 </ScrollView>
