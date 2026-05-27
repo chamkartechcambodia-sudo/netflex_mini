@@ -4,12 +4,10 @@
    for details.
 -->
 <data-extraction-rules>
-    <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
-    </cloud-backup>
+    <cloud-backup />
+    <!-- Sprint 11 (capstone): if the app stores anything sensitive, switch
+         to explicit <include>/<exclude> rules. See:
+         https://developer.android.com/about/versions/12/backup-restore#xml-changes -->
     <!--
     <device-transfer>
         <include .../>
