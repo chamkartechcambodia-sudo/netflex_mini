@@ -63,36 +63,23 @@ class DetailFragment : Fragment() {
         // both open YouTube via an Intent.
         val openTrailer = View.OnClickListener {
             val key = viewModel.trailerKey.value ?: return@OnClickListener
-            // TODO 2 — open the YouTube trailer with an Intent.
-            //   👉 Reference: student-guides/Sprint6-Play-Trailer.html — Step 5.
-            //
-            //   Build a watch URL using the trailer key and fire an
-            //   Intent.ACTION_VIEW. Android will pick the YouTube app if
-            //   installed, otherwise the browser:
-            //
-            //     val url = "https://www.youtube.com/watch?v=$key"
-            //     startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            val url = "https://www.youtube.com/watch?v=$key"
+            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         }
         binding.heroContainer.setOnClickListener(openTrailer)
         binding.playTrailerButton.setOnClickListener(openTrailer)
 
         // Share button — open the system share sheet with a TMDB link.
         binding.shareButton.setOnClickListener {
-            // TODO 3 — share the movie via Intent.ACTION_SEND.
-            //   👉 Reference: student-guides/Sprint6-Play-Trailer.html — Step 6.
-            //
-            //   Build a text/plain Intent with a TMDB URL for this movie, then
-            //   wrap it in createChooser so the user picks the target app:
-            //
-            //     val share = Intent(Intent.ACTION_SEND).apply {
-            //         type = "text/plain"
-            //         putExtra(
-            //             Intent.EXTRA_TEXT,
-            //             "Check out ${movie.title}: " +
-            //             "https://www.themoviedb.org/movie/${movie.id}"
-            //         )
-            //     }
-            //     startActivity(Intent.createChooser(share, "Share movie"))
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Check out ${movie.title}: " +
+                        "https://www.themoviedb.org/movie/${movie.id}"
+                )
+            }
+            startActivity(Intent.createChooser(share, "Share movie"))
         }
 
         // My List — placeholder Toast for now. Sprint 9 swaps this for Room.

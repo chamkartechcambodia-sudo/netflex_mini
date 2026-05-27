@@ -26,22 +26,12 @@ class DetailViewModel : ViewModel() {
                     BuildConfig.TMDB_API_KEY
                 )
 
-                // TODO 1 — pick the best YouTube trailer key from `response.results`.
-                //   👉 Reference: student-guides/Sprint6-Play-Trailer.html — Step 3.
-                //
-                //   Priority order (try them in order, take the first match):
-                //     1. site == "YouTube" && type == "Trailer" && official == true
-                //     2. fallback: site == "YouTube" && type == "Trailer"  (any)
-                //   Then set _trailerKey.value to that Video's .key
-                //   (or leave it null if no trailer was found).
-                //
-                //   Example shape:
-                //     val trailer = response.results.firstOrNull {
-                //         it.site == "YouTube" && it.type == "Trailer" && it.official
-                //     } ?: response.results.firstOrNull {
-                //         it.site == "YouTube" && it.type == "Trailer"
-                //     }
-                //     _trailerKey.value = trailer?.key
+                val trailer = response.results.firstOrNull {
+                    it.site == "YouTube" && it.type == "Trailer" && it.official
+                } ?: response.results.firstOrNull {
+                    it.site == "YouTube" && it.type == "Trailer"
+                }
+                _trailerKey.value = trailer?.key
 
             } catch (e: Exception) {
                 // Network error → no trailer button (silent failure is fine here).
