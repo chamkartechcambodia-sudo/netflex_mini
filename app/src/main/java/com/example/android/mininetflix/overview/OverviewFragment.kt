@@ -51,6 +51,13 @@ class OverviewFragment : Fragment() {
         setupRow(binding.nowPlayingRow, viewModel.nowPlaying)
         setupRow(binding.upcomingRow,   viewModel.upcoming)
 
+        // Sprint 8 — search icon on the hero opens SearchFragment.
+        binding.searchButton.setOnClickListener {
+            findNavController().navigate(
+                OverviewFragmentDirections.actionOverviewFragmentToSearchFragment()
+            )
+        }
+
         // Status overlay — hide the scrollable content while loading/error so
         // the half-rendered hero doesn't flash through.
         viewModel.status.observe(viewLifecycleOwner) { status ->
