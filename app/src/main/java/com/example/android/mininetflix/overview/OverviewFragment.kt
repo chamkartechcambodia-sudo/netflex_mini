@@ -27,20 +27,9 @@ class OverviewFragment : Fragment() {
         _binding = FragmentOverviewBinding.inflate(inflater, container, false)
 
         val adapter = MoviePosterAdapter { movie ->
-            // TODO 1 — navigate to DetailFragment, passing the tapped movie.
-            //   👉 Reference: student-guides/Phase5-Detail-Screen.html — Step 4.
-            //
-            //   Use SafeArgs (generated from nav_graph.xml) to build a type-safe
-            //   action with the Movie as its argument, then findNavController()
-            //   to perform the navigation:
-            //
-            //     findNavController().navigate(
-            //         OverviewFragmentDirections
-            //             .actionOverviewFragmentToDetailFragment(movie)
-            //     )
-            //
-            //   If OverviewFragmentDirections is unresolved, do Build → Make
-            //   Project. SafeArgs generates it from the nav graph at compile time.
+            findNavController().navigate(
+                OverviewFragmentDirections.actionOverviewFragmentToDetailFragment(movie)
+            )
         }
         binding.photosGrid.adapter = adapter
 
