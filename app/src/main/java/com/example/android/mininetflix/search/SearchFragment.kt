@@ -34,22 +34,12 @@ class SearchFragment : Fragment() {
         val adapter = MoviePosterAdapter { movie -> openDetail(movie) }
         binding.searchResults.adapter = adapter
 
-        // TODO 2 — wire the EditText to the ViewModel and the results to the adapter.
-        //   👉 Reference: student-guides/Sprint8-Search.html — Step 4.
-        //
-        //   1. On every text change, push the query into the ViewModel.
-        //      Use the AndroidX KTX extension `doOnTextChanged` (not a manual
-        //      TextWatcher):
-        //
-        //        binding.searchInput.doOnTextChanged { text, _, _, _ ->
-        //            viewModel.onQueryChanged(text?.toString().orEmpty())
-        //        }
-        //
-        //   2. Observe results and hand them to the adapter:
-        //
-        //        viewModel.results.observe(viewLifecycleOwner) { movies ->
-        //            adapter.submitList(movies)
-        //        }
+        binding.searchInput.doOnTextChanged { text, _, _, _ ->
+            viewModel.onQueryChanged(text?.toString().orEmpty())
+        }
+        viewModel.results.observe(viewLifecycleOwner) { movies ->
+            adapter.submitList(movies)
+        }
 
         // Status text + spinner (driven by the same VM status).
         viewModel.statusMessage.observe(viewLifecycleOwner) { message ->

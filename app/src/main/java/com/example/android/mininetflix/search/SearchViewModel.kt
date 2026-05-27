@@ -54,30 +54,21 @@ class SearchViewModel : ViewModel() {
             return
         }
 
-        // TODO 1 — debounce 300ms via Job cancellation, then fetch.
-        //   👉 Reference: student-guides/Sprint8-Search.html — Step 3.
-        //
-        //   1. Cancel the previous in-flight search:
-        //        searchJob?.cancel()
-        //
-        //   2. Start a new coroutine and wait 300ms before firing the request.
-        //      If the user types again within that window, step 1 cancels this
-        //      job and a fresh one starts — so the API is called only once
-        //      AFTER they stop typing:
-        //
-        //        searchJob = viewModelScope.launch {
-        //            delay(300)
-        //            _status.value = TmdbApiStatus.LOADING
-        //            try {
-        //                val response = TmdbApi.retrofitService.searchMovies(
-        //                    BuildConfig.TMDB_API_KEY, _lastQuery
-        //                )
-        //                _results.value = response.results
-        //                _status.value = TmdbApiStatus.DONE
-        //            } catch (e: Exception) {
-        //                _results.value = emptyList()
-        //                _status.value = TmdbApiStatus.ERROR
-        //            }
-        //        }
+        // Debounce: cancel any pending search, wait 300ms, then fire.
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(300)
+            _status.value = TmdbApiStatus.LOADING
+            try {
+                val response = TmdbApi.retrofitService.searchMovies(
+                    BuildConfig.TMDB_API_KEY, _lastQuery
+                )
+                _results.value = response.results
+                _status.value = TmdbApiStatus.DONE
+            } catch (e: Exception) {
+                _results.value = emptyList()
+                _status.value = TmdbApiStatus.ERROR
+            }
+        }
     }
 }
