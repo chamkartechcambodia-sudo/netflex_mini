@@ -2,6 +2,7 @@ import java.util.Properties
 import java.io.FileInputStream
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.navigation.safeargs)
 }
 // Load TMDB_API_KEY from local.properties so the key is never committed to Git
 val localProps = Properties()

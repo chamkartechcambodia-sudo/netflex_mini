@@ -10,10 +10,9 @@ import com.example.android.mininetflix.R
 import com.example.android.mininetflix.databinding.GridViewItemBinding
 import com.example.android.mininetflix.network.Movie
 
-// Sprint 3 — Poster Grid.
-// Bridges the List<Movie> from the ViewModel to the RecyclerView grid:
-// each cell shows ONE movie poster, downloaded by Glide from TMDB.
-class MoviePosterAdapter :
+// Sprint 3 — Poster Grid; Sprint 5 added the onClick lambda so taps can be
+// reported back to the host Fragment (which navigates to DetailFragment).
+class MoviePosterAdapter(private val onClick: (Movie) -> Unit) :
     ListAdapter<Movie, MoviePosterAdapter.MovieViewHolder>(DiffCallback) {
 
     // Holds the views for ONE grid cell (via View Binding).
@@ -54,6 +53,8 @@ class MoviePosterAdapter :
     }
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        val movie = getItem(position)
+        holder.itemView.setOnClickListener { onClick(movie) }
+        holder.bind(movie)
     }
 }
