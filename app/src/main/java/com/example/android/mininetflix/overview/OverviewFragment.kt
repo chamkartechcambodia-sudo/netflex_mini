@@ -46,18 +46,10 @@ class OverviewFragment : Fragment() {
             }
         }
 
-        // TODO 2 — wire each of the 4 rows to its LiveData using setupRow().
-        //   👉 Reference: student-guides/Sprint7-Netflix-Home.html — Step 3.
-        //
-        //   One adapter class (MoviePosterAdapter) is reused 4 times — pass a
-        //   click lambda that navigates to Detail with the tapped movie. The
-        //   helper below already handles horizontal LinearLayoutManager + the
-        //   LiveData observer; just call it 4 times:
-        //
-        //     setupRow(binding.popularRow,    viewModel.popular)
-        //     setupRow(binding.topRatedRow,   viewModel.topRated)
-        //     setupRow(binding.nowPlayingRow, viewModel.nowPlaying)
-        //     setupRow(binding.upcomingRow,   viewModel.upcoming)
+        setupRow(binding.popularRow,    viewModel.popular)
+        setupRow(binding.topRatedRow,   viewModel.topRated)
+        setupRow(binding.nowPlayingRow, viewModel.nowPlaying)
+        setupRow(binding.upcomingRow,   viewModel.upcoming)
 
         // Status overlay — hide the scrollable content while loading/error so
         // the half-rendered hero doesn't flash through.

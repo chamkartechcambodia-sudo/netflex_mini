@@ -56,34 +56,22 @@ class OverviewViewModel : ViewModel() {
         viewModelScope.launch {
             _status.value = TmdbApiStatus.LOADING
             try {
-                // TODO 1 — fetch the 4 endpoints IN PARALLEL, then set the
-                //           5 LiveData (4 rows + featured).
-                //   👉 Reference: student-guides/Sprint7-Netflix-Home.html — Step 2.
-                //
-                //   Naive sequential code would take ~4× longer than this. Use
-                //   `async { … }` 4 times to fire all requests at once, then
-                //   `.await()` to collect results.
-                //
-                //   ⚠ Wrap the async/await block in `coroutineScope { }` INSIDE
-                //   the try. Otherwise a single async failure (e.g. offline)
-                //   propagates up to viewModelScope's job and crashes the app
-                //   even though try/catch caught the rethrown exception.
-                //   (Structured concurrency: keep child failures contained.)
-                //
-                //   Example shape:
-                //     val key = BuildConfig.TMDB_API_KEY
-                //     coroutineScope {
-                //         val popularDeferred    = async { TmdbApi.retrofitService.getPopular(key) }
-                //         val topRatedDeferred   = async { TmdbApi.retrofitService.getTopRated(key) }
-                //         val nowPlayingDeferred = async { TmdbApi.retrofitService.getNowPlaying(key) }
-                //         val upcomingDeferred   = async { TmdbApi.retrofitService.getUpcoming(key) }
-                //
-                //         _popular.value    = popularDeferred.await().results
-                //         _topRated.value   = topRatedDeferred.await().results
-                //         _nowPlaying.value = nowPlayingDeferred.await().results
-                //         _upcoming.value   = upcomingDeferred.await().results
-                //         _featured.value   = _popular.value?.firstOrNull()
-                //     }
+                val key = BuildConfig.TMDB_API_KEY
+                // coroutineScope contains child failures: if any async throws
+                // (e.g. offline), the exception is rethrown HERE and our outer
+                // try/catch handles it cleanly — viewModelScope.launch survives.
+                coroutineScope {
+                    val popularDeferred    = async { TmdbApi.retrofitService.getPopular(key) }
+                    val topRatedDeferred   = async { TmdbApi.retrofitService.getTopRated(key) }
+                    val nowPlayingDeferred = async { TmdbApi.retrofitService.getNowPlaying(key) }
+                    val upcomingDeferred   = async { TmdbApi.retrofitService.getUpcoming(key) }
+
+                    _popular.value    = popularDeferred.await().results
+                    _topRated.value   = topRatedDeferred.await().results
+                    _nowPlaying.value = nowPlayingDeferred.await().results
+                    _upcoming.value   = upcomingDeferred.await().results
+                    _featured.value   = _popular.value?.firstOrNull()
+                }
 
                 _status.value = TmdbApiStatus.DONE
             } catch (e: Exception) {
