@@ -15,27 +15,19 @@ import androidx.room.Query
 @Dao
 interface FavoriteDao {
 
-    // TODO 1 — declare the 4 DAO methods.
-    //   👉 Reference: student-guides/Sprint9-My-List.html — Step 2b.
-    //
-    //   The four queries the rest of the app needs:
-    //
-    //     1. observeAll(): LiveData<List<FavoriteMovie>>
-    //        @Query("SELECT * FROM favorite_movies ORDER BY id DESC")
-    //        — REACTIVE: Room re-emits whenever the table changes, so the
-    //          My List screen updates automatically on insert/delete.
-    //
-    //     2. suspend fun exists(movieId: Int): Boolean
-    //        @Query("SELECT EXISTS(SELECT 1 FROM favorite_movies WHERE id = :movieId)")
-    //        — ONE-SHOT: Detail uses it to check if the heart should
-    //          start filled or outline.
-    //
-    //     3. suspend fun insert(movie: FavoriteMovie)
-    //        @Insert(onConflict = OnConflictStrategy.REPLACE)
-    //
-    //     4. suspend fun delete(movieId: Int)
-    //        @Query("DELETE FROM favorite_movies WHERE id = :movieId")
-    //
-    //   Add them inside this interface. Do NOT write a method body — KSP
-    //   generates the implementation at compile time.
+    // REACTIVE — Room re-emits this LiveData every time the table changes,
+    // so the My List screen updates automatically on insert/delete.
+    @Query("SELECT * FROM favorite_movies ORDER BY id DESC")
+    fun observeAll(): LiveData<List<FavoriteMovie>>
+
+    // ONE-SHOT — Detail uses this to decide if the heart should start
+    // filled or outline.
+    @Query("SELECT EXISTS(SELECT 1 FROM favorite_movies WHERE id = :movieId)")
+    suspend fun exists(movieId: Int): Boolean
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(movie: FavoriteMovie)
+
+    @Query("DELETE FROM favorite_movies WHERE id = :movieId")
+    suspend fun delete(movieId: Int)
 }

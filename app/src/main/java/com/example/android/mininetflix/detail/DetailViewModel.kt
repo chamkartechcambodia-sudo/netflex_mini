@@ -57,7 +57,7 @@ class DetailViewModel : ViewModel() {
 
     fun toggleFavorite(dao: FavoriteDao, movie: Movie) {
         viewModelScope.launch {
-            // TODO 2 — toggle the favorite for this movie.
+            // TODO 1 — toggle the favorite for this movie.
             //   👉 Reference: student-guides/Sprint9-My-List.html — Step 5a.
             //
             //   Read the current state via _isFavorite.value, then:
