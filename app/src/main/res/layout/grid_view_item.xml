@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sprint 3 — one cell of the poster grid. A plain ImageView; the picture is
-     loaded from Kotlin (in MoviePosterAdapter) using Glide, not from XML. -->
-<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Sprint 7 — rewritten as a fixed-size ShapeableImageView (120×180dp) with
+     rounded Netflix-style corners (8dp via PosterCard shapeAppearanceOverlay).
+     The class extends ImageView, so MoviePosterAdapter's binding.moviePoster
+     still works without any code change. -->
+<com.google.android.material.imageview.ShapeableImageView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/movie_poster"
-    android:layout_width="match_parent"
-    android:layout_height="200dp"
+    android:layout_width="120dp"
+    android:layout_height="180dp"
+    android:layout_marginEnd="8dp"
     android:scaleType="centerCrop"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.MiniNetFlix.PosterCard"
     tools:src="@tools:sample/backgrounds/scenic" />
