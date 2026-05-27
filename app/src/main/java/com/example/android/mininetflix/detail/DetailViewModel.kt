@@ -57,24 +57,14 @@ class DetailViewModel : ViewModel() {
 
     fun toggleFavorite(dao: FavoriteDao, movie: Movie) {
         viewModelScope.launch {
-            // TODO 1 — toggle the favorite for this movie.
-            //   👉 Reference: student-guides/Sprint9-My-List.html — Step 5a.
-            //
-            //   Read the current state via _isFavorite.value, then:
-            //     - if currently a favorite  → dao.delete(movie.id)
-            //       and set _isFavorite.value = false
-            //     - otherwise                → dao.insert(FavoriteMovie.fromMovie(movie))
-            //       and set _isFavorite.value = true
-            //
-            //   Example shape:
-            //     val currentlyFav = _isFavorite.value == true
-            //     if (currentlyFav) {
-            //         dao.delete(movie.id)
-            //         _isFavorite.value = false
-            //     } else {
-            //         dao.insert(FavoriteMovie.fromMovie(movie))
-            //         _isFavorite.value = true
-            //     }
+            val currentlyFav = _isFavorite.value == true
+            if (currentlyFav) {
+                dao.delete(movie.id)
+                _isFavorite.value = false
+            } else {
+                dao.insert(FavoriteMovie.fromMovie(movie))
+                _isFavorite.value = true
+            }
         }
     }
 }
